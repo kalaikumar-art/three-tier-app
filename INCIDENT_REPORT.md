@@ -35,5 +35,5 @@ Deliberate termination of an EC2 instance.
 - Reduce recovery time with a pre-baked AMI instead of installing packages at boot
 
 ## Related tests
-- **Load:** scaled from 2 to 4 servers in about 3 to 4 minutes
+- **Load:** scaled from 2 to 4 servers, then back to 2 after the load stopped
 - **Database restore:** snapshot restored, all 3 notes present

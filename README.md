@@ -35,7 +35,7 @@ Destroy with `terraform destroy` using the same variables. The NAT gateway, ALB 
 | Test | Result |
 |---|---|
 | Instance failure | Terminated one of 2 servers. The app kept returning HTTP 200 and Auto Scaling replaced the server in about 3 minutes |
-| Load test | Parallel requests raised CPU; the group scaled out from 2 to 4 servers in about 3 to 4 minutes |
+| Load test | Lowered scaling target to 15% CPU. About 20 minutes later the group scaled out 2 to 3 to 4 servers within a minute, then scaled back to 2 after the load stopped |
 | Database restore | Snapshot `notes-snap-1` restored to a new instance. All 3 test notes were present |
 | Alerting | CloudWatch alarm email received during testing |
 | CI | GitHub Actions: Success |
