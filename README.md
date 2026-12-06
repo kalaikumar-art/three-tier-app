@@ -32,13 +32,25 @@ terraform apply -var="alert_email=YOU@example.com" -var="enable_nat=true"
 Destroy with `terraform destroy` using the same variables. The NAT gateway, ALB and RDS bill hourly.
 
 ## Proof of resilience (6 Dec 2026)
-| Test | Result |
-|---|---|
-| Instance failure | Terminated one of 2 servers. The app kept returning HTTP 200 and Auto Scaling replaced the server in about 3 minutes |
-| Load test | Lowered scaling target to 15% CPU. About 20 minutes later the group scaled out 2 to 3 to 4 servers within a minute, then scaled back to 2 after the load stopped |
-| Database restore | Snapshot `notes-snap-1` restored to a new instance. All 3 test notes were present |
-| Alerting | CloudWatch alarm email received during testing |
-| CI | GitHub Actions: Success |
+## Screenshots
+
+### Architecture (VPC resource map)
+![VPC](screenshots/vpc.png)
+
+### Failure test: server terminated
+![Terminated](screenshots/Failure-evidence.png)
+
+### App stayed up (HTTP 200) during the failure
+![HTTP 200](screenshots/200-error.png)
+
+### Auto Scaling out to 4 servers
+![Scale out](screenshots/4and4.png)
+
+### CloudWatch dashboard during the load test
+![Dashboard](screenshots/notes-app.png)
+
+### Database restored from snapshot
+![Restore](screenshots/db%20available.png)
 
 See `INCIDENT_REPORT.md` for details. Screenshots are in `/screenshots`.
 
