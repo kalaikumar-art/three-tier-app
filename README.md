@@ -63,3 +63,13 @@ See `INCIDENT_REPORT.md` for details. Screenshots are in `/screenshots`.
 
 ## Cost
 Ran for about 8 hours using AWS credits, then destroyed. Cleanup was verified: no NAT gateway, load balancer, database, snapshot or Elastic IP remained.
+## Containers, Kubernetes and CI
+- Docker Compose runs the Flask app with PostgreSQL locally
+- Kubernetes (local kind cluster): 2 web replicas, 1 database, Secret, health probes
+- Tested self-healing and rollback from a bad image
+- GitHub Actions builds the image, deploys to a temporary kind cluster and tests the app
+- Limitation: the Kubernetes database has no persistent volume
+
+![App on Kubernetes](screenshots/k8s-app.png)
+![Self-healing](screenshots/k8s-self-healing.png)
+![Rollback](screenshots/k8s-rollback.png)
