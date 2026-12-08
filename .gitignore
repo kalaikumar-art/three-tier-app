@@ -3,3 +3,5 @@
 *.tfstate.*
 *.tfvars
 p.json
+
+.env

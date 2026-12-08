@@ -1,0 +1,27 @@
+name: App CI
+on: [push]
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: notes
+      - name: Build image
+        run: docker build -t notes-app:v1 ./app
+      - name: Load image into kind
+        run: kind load docker-image notes-app:v1 --name notes
+      - name: Deploy
+        run: |
+          kubectl create secret generic db-secret --from-literal=password=ci-only-password
+          kubectl apply -f k8s/notes.yaml
+          kubectl rollout status deployment/db --timeout=180s
+          kubectl rollout status deployment/web --timeout=180s
+      - name: Test the app
+        run: |
+          kubectl port-forward service/web 5000:5000 &
+          sleep 5
+          curl -fsS http://localhost:5000/health
+          curl -fsS -X POST -d "note=ci-test" http://localhost:5000/add
+          curl -fsS http://localhost:5000/ | grep ci-test
